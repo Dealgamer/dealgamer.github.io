@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curated Referral Hub</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAF8F5',
+            fox: {
+              DEFAULT: '#D95F26',
+              dark: '#B84B19',
+              light: '#FDF0E9',
+              border: '#F4C9B3',
+            },
+            slateInk: '#1E293B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth accordion reveal */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    /* Hide scrollbar cleanly for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-slateInk font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification (for copy-to-clipboard feedback) -->
+  <div id="toast"
+       role="status"
+       aria-live="polite"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-slateInk text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <svg class="w-4 h-4 text-fox-light" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+      <!-- Minimalist SVG Fox Emblem -->
+      <div class="w-14 h-14 rounded-2xl bg-fox-light border border-fox-border flex items-center justify-center shrink-0 shadow-sm">
+        <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Outer ears & head silhouette -->
+          <path d="M12 14L24 24H40L52 14L50 36L32 52L14 36L12 14Z" fill="#D95F26" />
+          <!-- Inner left cheek (cream) -->
+          <path d="M14 36L26 36L32 52L14 36Z" fill="#FAF8F5" />
+          <!-- Inner right cheek (cream) -->
+          <path d="M50 36L38 36L32 52L50 36Z" fill="#FAF8F5" />
+          <!-- Subtle ear highlights -->
+          <path d="M16 19L22 24H17L16 19Z" fill="#FAF8F5" opacity="0.85" />
+          <path d="M48 19L42 24H47L48 19Z" fill="#FAF8F5" opacity="0.85" />
+          <!-- Nose -->
+          <path d="M29 48L35 48L32 52L29 48Z" fill="#1E293B" />
+          <!-- Eyes -->
+          <circle cx="23.5" cy="32.5" r="2.2" fill="#1E293B" />
+          <circle cx="40.5" cy="32.5" r="2.2" fill="#1E293B" />
+        </svg>
+      </div>
+
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slateInk">
+          Curated Referral Hub
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base mt-1 leading-relaxed">
+          Hand-picked signup bonuses with clear step-by-step instructions, fee-waiver tips, and key notes.
+        </p>
+      </div>
+    </div>
+
+    <!-- One-line FTC Disclosure Banner -->
+    <div class="mt-5 px-4 py-2.5 bg-white border border-slate-200/80 rounded-xl text-xs sm:text-sm text-slate-600 flex items-center gap-2.5 shadow-sm">
+      <svg class="w-4 h-4 text-fox shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+      </svg>
+      <p>
+        <strong class="font-semibold text-slateInk">Disclosure:</strong> Some links below are referral links—I may earn a bonus if you sign up at no extra cost to you. Always verify current terms before applying.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+    <!-- Search Bar & Controls -->
+    <div class="space-y-4 mb-6">
+      <div class="relative">
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search offers, tags, or notes (e.g., Chex, stackable, $200)..."
+          class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm text-slateInk placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-fox/30 focus:border-fox transition"
+        />
+      </div>
+
+      <!-- Primary Category Filter Pills -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Offer Categories">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Bank Offers Sub-filter (Visible when "Bank Offers" is selected) -->
+      <div id="bank-subfilters" class="hidden flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Filter Banks:</span>
+        <button data-sub="ALL" class="sub-pill px-3 py-1 rounded-full text-xs font-semibold transition border"></button>
+        <button data-sub="ReferLive Offers" class="sub-pill px-3 py-1 rounded-full text-xs font-semibold transition border"></button>
+      </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="flex items-center justify-between mb-3 px-1">
+      <p id="results-count" class="text-xs font-medium text-slate-500">Showing 0 offers</p>
+      <button id="expand-all-btn" class="text-xs font-semibold text-fox hover:text-fox-dark transition">
+        Expand all details
+      </button>
+    </div>
+
+    <!-- Offer Cards Container -->
+    <div id="offers-container" class="space-y-4">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-auto">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="space-y-1">
+        <p class="font-medium text-slateInk">
+          Free &amp; independent referral hub — no third-party link aggregator required.
+        </p>
+        <p>
+          Easy to host for free on <span class="font-medium text-slate-700">GitHub Pages</span>, <span class="font-medium text-slate-700">Netlify</span>, or <span class="font-medium text-slate-700">Cloudflare Pages</span>.
+        </p>
+      </div>
+      <p class="text-slate-400 shrink-0">
+        Terms, bonuses &amp; availability can change anytime.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. CATEGORIES LIST
+       All categories shown in the filter bar (even if currently empty).
+    ========================================================================= */
+    const CATEGORIES = [
+      "All",
+      "Best Offers",
+      "Bank Offers",
+      "Credit Card Offers",
+      "Investing Offers",
+      "Shopping Portal Offers",
+      "Crypto Offers",
+      "Misc Offers"
+    ];
+
+    /* =========================================================================
+       2. REFERRAL_DATA — EDIT YOUR OFFERS HERE!
+       -------------------------------------------------------------------------
+       To ADD a new offer, copy-paste the example block below inside the array:
+
+       {
+         id: "unique-short-id",
+         category: "Bank Offers",         // Must match one of CATEGORIES above
+         subcategory: null,               // Optional, e.g. "ReferLive Offers"
+         title: "Example Bank $100 Bonus",
+         bonusBadge: "$100 Bonus",
+         link: "https://example.com/ref",
+         code: "YOURCODE",                // Or null if no code is needed
+         tags: ["Nationwide", "Easy"],
+         summary: "Short one-line description shown on the collapsed card.",
+         instructions: [
+           "<strong>Step 1:</strong> Sign up using the link above.",
+           "<strong>Step 2:</strong> Complete the qualifying requirement."
+         ]
+       },
+
+       To DELETE an offer, simply remove its { ... } block and save the file.
+    ========================================================================= */
+    const REFERRAL_DATA = [
+      {
+        id: "sharonview-fcu",
+        category: "Bank Offers",
+        subcategory: null,
+        title: "Sharonview Federal Credit Union — Up to $200 Bonus",
+        bonusBadge: "Up to $200",
+        link: "https://www.sharonview.org/refer",
+        code: "HE-0138183",
+        tags: ["Nationwide", "No Chex Pull", "Fee Waiver Tip"],
+        summary: "Earn $100 just for opening and funding an account, plus another $100 with qualifying direct deposit & debit card spend.",
+        instructions: [
+          "<strong>Availability &amp; Pull:</strong> Available nationwide. <strong>No ChexSystems pull.</strong>",
+          "<strong>How to Waive the $15 Fee:</strong> When prompted for payment, enter promo code <code class=\"px-1.5 py-0.5 bg-fox-light text-fox-dark rounded font-semibold\">SFCU</code> at the top of the page and click <strong>Apply</strong> to remove the $15 association fee, then hit <strong>Submit my application</strong>.",
+          "<strong>First $100 Bonus:</strong> Enter referral code <code class=\"px-1.5 py-0.5 bg-fox-light text-fox-dark rounded font-semibold\">HE-0138183</code> during signup. Open and fund both a membership share and checking account within <strong>7 days</strong> of account opening.",
+          "<strong>Additional $100 Bonus (Both Parties Earn):</strong> Complete <em>both</em> of the following within <strong>60 days</strong> of opening:<ul class=\"list-disc pl-5 mt-1.5 space-y-1 text-slate-600\"><li>Receive at least <strong>$1,000</strong> in aggregate direct deposits.</li><li>Make at least <strong>15 posted</strong> debit card point-of-sale or online purchases.</li></ul>"
+        ]
+      },
+      {
+        id: "old-national-referlive",
+        category: "Bank Offers",
+        subcategory: "ReferLive Offers",
+        title: "Old National Bank — ReferLive $100 Bonus",
+        bonusBadge: "$100 Stackable",
+        link: "https://io.referlive.com/HhAWz4",
+        code: null,
+        tags: ["Stackable", "Chex Sensitive"],
+        summary: "Stackable with Old National Bank's main checking offer for extra bonus cash.",
+        instructions: [
+          "<strong>Stacking Tip:</strong> This ReferLive bonus can be stacked with Old National Bank's standard checking offer: <a href=\"https://www.oldnational.com/personal/checking/checking-offer/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-fox font-semibold underline decoration-fox/40 hover:decoration-fox\">View Checking Offer ↗</a>",
+          "<strong>ReferLive Requirements (within 60 days of opening):</strong><ul class=\"list-disc pl-5 mt-1.5 space-y-1 text-slate-600\"><li>Open a new eligible Old National Bank checking account.</li><li>Complete <strong>10 debit card purchases</strong> (ATM withdrawals excluded).</li><li>Receive <strong>1 or more direct deposits</strong> totaling at least <strong>$500</strong>.</li></ul>",
+          "<strong>ChexSystems Note:</strong> Old National Bank is very ChexSystems sensitive. Opening in-branch with Chex frozen sometimes works as a workaround."
+        ]
+      },
+      {
+        id: "chase-business-card",
+        category: "Credit Card Offers",
+        subcategory: null,
+        title: "Chase Business Credit Card Referral",
+        bonusBadge: "Standard Offer",
+        link: "https://www.referyourchasecard.com/21i/U1KMPYPG3O",
+        code: null,
+        tags: ["Business Card", "Check Rakuten First"],
+        summary: "Standard welcome offer on eligible Chase business credit cards.",
+        instructions: [
+          "<strong>Offer Details:</strong> Provides the normal public welcome offer on eligible Chase business cards.",
+          "<strong>Eligibility:</strong> You generally cannot have had any Chase business credit card previously (check specific card terms).",
+          "<strong>Pro Tip:</strong> Check <strong>Rakuten</strong> first before applying—there is sometimes a better stackable cashback offer available."
+        ]
+      },
+      {
+        id: "public-com-100",
+        category: "Investing Offers",
+        subcategory: null,
+        title: "Public.com — $100 Stock Bonus",
+        bonusBadge: "$100 in Stock",
+        link: "https://public.com/user-referral?referrer=Levi39439",
+        code: "Levi39439",
+        tags: ["First Deposit $1,000+", "Manual Claim"],
+        summary: "Deposit $1,000+ on your very first deposit and get $100 in the stock of your choice.",
+        instructions: [
+          "<strong>Step 1:</strong> Create a new Public.com account using the referral link above.",
+          "<strong>Step 2 (Important):</strong> Your <strong>very first deposit must be $1,000 or more</strong>—splitting it up won't trigger the bonus.",
+          "<strong>Step 3:</strong> Manually claim your <strong>$100 stock bonus</strong> inside the <strong>Rewards</strong> section of the app.",
+          "<strong>Withdrawal Terms:</strong> You can withdraw your initial $1,000 deposit as soon as it settles, but the cash value of the $100 bonus cannot be withdrawn for <strong>1 year</strong>."
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. APP STATE & UI RENDERING
+    ========================================================================= */
+    let activeCategory = "All";
+    let activeSubcategory = "ALL"; // Only used when Bank Offers is selected
+    let searchQuery = "";
+    let allExpanded = false;
+    let toastTimer = null;
+
+    const categoryPillsEl = document.getElementById("category-pills");
+    const bankSubfiltersEl = document.getElementById("bank-subfilters");
+    const offersContainerEl = document.getElementById("offers-container");
+    const resultsCountEl = document.getElementById("results-count");
+    const searchInputEl = document.getElementById("search-input");
+    const expandAllBtn = document.getElementById("expand-all-btn");
+
+    // Helper: show friendly toast
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    // Helper: safe clipboard copy (works inside iframes too)
+    function copyCode(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`Copied code: ${text}`);
+      } catch (err) {
+        showToast(`Code: ${text}`);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Helper: escape HTML for plain text fields
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Render Category Pills
+    function renderCategoryPills() {
+      categoryPillsEl.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === "All"
+          ? REFERRAL_DATA.length
+          : REFERRAL_DATA.filter(o => o.category === cat).length;
+
+        const isActive = activeCategory === cat;
+        const activeClasses = isActive
+          ? "bg-fox text-white border-fox shadow-sm"
+          : "bg-white text-slate-700 border-slate-200 hover:border-fox-border hover:bg-fox-light/50";
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-category="${escapeHtml(cat)}"
+            class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition flex items-center gap-1.5 ${activeClasses}">
+            <span>${escapeHtml(cat)}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Attach click handlers
+      categoryPillsEl.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          activeSubcategory = "ALL";
+          renderCategoryPills();
+          renderSubfilters();
+          renderOffers();
+        });
+      });
+    }
+
+    // Render Bank Offers Sub-filters
+    function renderSubfilters() {
+      if (activeCategory === "Bank Offers") {
+        bankSubfiltersEl.classList.remove("hidden");
+        bankSubfiltersEl.classList.add("flex");
+
+        const allCount = REFERRAL_DATA.filter(o => o.category === "Bank Offers").length;
+        const referLiveCount = REFERRAL_DATA.filter(o => o.category === "Bank Offers" && o.subcategory === "ReferLive Offers").length;
+
+        bankSubfiltersEl.querySelectorAll(".sub-pill").forEach(btn => {
+          const sub = btn.dataset.sub;
+          const isActive = activeSubcategory === sub;
+          btn.textContent = sub === "ALL" ? `All Bank Offers (${allCount})` : `ReferLive Offers (${referLiveCount})`;
+          btn.className = `sub-pill px-3 py-1 rounded-full text-xs font-semibold transition border ${
+            isActive
+              ? "bg-slateInk text-white border-slateInk"
+              : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+          }`;
+          btn.onclick = () => {
+            activeSubcategory = sub;
+            renderSubfilters();
+            renderOffers();
+          };
+        });
+      } else {
+        bankSubfiltersEl.classList.add("hidden");
+        bankSubfiltersEl.classList.remove("flex");
+      }
+    }
+
+    // Filter Offers based on category, subcategory, and search
+    function getFilteredOffers() {
+      const q = searchQuery.trim().toLowerCase();
+      return REFERRAL_DATA.filter(offer => {
+        if (activeCategory !== "All" && offer.category !== activeCategory) return false;
+        if (activeCategory === "Bank Offers" && activeSubcategory !== "ALL" && offer.subcategory !== activeSubcategory) {
+          return false;
+        }
+        if (q) {
+          const haystack = [
+            offer.title,
+            offer.category,
+            offer.subcategory || "",
+            offer.bonusBadge,
+            offer.code || "",
+            offer.summary,
+            ...(offer.tags || []),
+            ...(offer.instructions || [])
+          ].join(" ").toLowerCase();
+          return haystack.includes(q);
+        }
+        return true;
+      });
+    }
+
+    // Render Offers List
+    function renderOffers() {
+      const filtered = getFilteredOffers();
+      resultsCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "offer" : "offers"}`;
+      expandAllBtn.style.display = filtered.length > 0 ? "inline-block" : "none";
+
+      if (filtered.length === 0) {
+        const emptyHeading = searchQuery.trim()
+          ? "No matching offers found"
+          : "No offers added here yet — check back soon!";
+        const emptySub = searchQuery.trim()
+          ? "Try clearing your search term or switching to another category."
+          : `New ${escapeHtml(activeCategory)} will show up right here as soon as they're added.`;
+
+        offersContainerEl.innerHTML = `
+          <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-fox-light text-fox flex items-center justify-center mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slateInk">${emptyHeading}</h3>
+            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">${emptySub}</p>
+            ${searchQuery.trim() ? `
+              <button type="button" id="clear-search-btn" class="mt-4 px-4 py-2 bg-fox-light text-fox-dark font-semibold text-xs rounded-full hover:bg-fox/15 transition">
+                Clear search
+              </button>
+            ` : ""}
+          </div>
+        `;
+        const clearBtn = document.getElementById("clear-search-btn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInputEl.value = "";
+            renderOffers();
+          });
+        }
+        return;
+      }
+
+      offersContainerEl.innerHTML = filtered.map(offer => {
+        const subBadge = offer.subcategory
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">${escapeHtml(offer.subcategory)}</span>`
+          : "";
+
+        const tagPills = (offer.tags || []).map(tag => `
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">${escapeHtml(tag)}</span>
+        `).join("");
+
+        const copyBtn = offer.code ? `
+          <button
+            type="button"
+            data-copy="${escapeHtml(offer.code)}"
+            class="copy-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-fox-light text-fox-dark border border-fox-border hover:bg-fox/15 transition active:scale-[0.98]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Code: ${escapeHtml(offer.code)}</span>
+          </button>
+        ` : "";
+
+        const instructionsList = (offer.instructions || []).map(item => `
+          <li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
+            <span class="w-1.5 h-1.5 rounded-full bg-fox mt-2 shrink-0"></span>
+            <div>${item}</div>
+          </li>
+        `).join("");
+
+        return `
+          <article class="accordion-item ${allExpanded ? "open" : ""} bg-white border border-slate-200/90 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+            <!-- Collapsed Card Header -->
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(offer.category)}</span>
+                  ${subBadge}
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                  ${escapeHtml(offer.bonusBadge)}
+                </span>
+              </div>
+
+              <h2 class="text-lg sm:text-xl font-bold text-slateInk leading-snug">
+                ${escapeHtml(offer.title)}
+              </h2>
+
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ${escapeHtml(offer.summary)}
+              </p>
+
+              <!-- Quick Tags -->
+              <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                ${tagPills}
+              </div>
+
+              <!-- Actions Row -->
+              <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <a
+                    href="${escapeHtml(offer.link)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-fox text-white hover:bg-fox-dark shadow-sm transition active:scale-[0.98]">
+                    <span>Get Offer</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                  ${copyBtn}
+                </div>
+
+                <button
+                  type="button"
+                  aria-expanded="${allExpanded}"
+                  class="toggle-details-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slateInk hover:bg-slate-100 transition">
+                  <span>Details &amp; Instructions</span>
+                  <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expandable Details Section -->
+            <div class="accordion-content bg-slate-50/70 border-t border-slate-100">
+              <div class="accordion-inner">
+                <div class="p-5 sm:p-6">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-fox" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    Instructions &amp; Important Notes
+                  </h3>
+                  <ul class="space-y-2.5">
+                    ${instructionsList}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attach Copy Code handlers
+      offersContainerEl.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => copyCode(btn.dataset.copy));
+      });
+
+      // Attach Accordion toggle handlers
+      offersContainerEl.querySelectorAll(".toggle-details-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".accordion-item");
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", isOpen);
+        });
+      });
+    }
+
+    // Search Input Listener
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderOffers();
+    });
+
+    // Expand/Collapse All Listener
+    expandAllBtn.addEventListener("click", () => {
+      allExpanded = !allExpanded;
+      expandAllBtn.textContent = allExpanded ? "Collapse all details" : "Expand all details";
+      offersContainerEl.querySelectorAll(".accordion-item").forEach(item => {
+        item.classList.toggle("open", allExpanded);
+        const btn = item.querySelector(".toggle-details-btn");
+        if (btn) btn.setAttribute("aria-expanded", allExpanded);
+      });
+    });
+
+    // Initial Render
+    renderCategoryPills();
+    renderSubfilters();
+    renderOffers();
+  </script>
+</body>
+</html>
