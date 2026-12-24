@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Curated Referral Hub</title>
+  <title>DealGamer's Referral Hub</title>
   <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,14 +50,6 @@
     .accordion-item.open .accordion-chevron {
       transform: rotate(180deg);
     }
-    /* Hide scrollbar cleanly for horizontal category pills on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
   </style>
 </head>
 <body class="bg-canvas text-slateInk font-sans antialiased min-h-screen flex flex-col">
@@ -81,18 +73,12 @@
       <!-- Minimalist SVG Fox Emblem -->
       <div class="w-14 h-14 rounded-2xl bg-fox-light border border-fox-border flex items-center justify-center shrink-0 shadow-sm">
         <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Outer ears & head silhouette -->
           <path d="M12 14L24 24H40L52 14L50 36L32 52L14 36L12 14Z" fill="#D95F26" />
-          <!-- Inner left cheek (cream) -->
           <path d="M14 36L26 36L32 52L14 36Z" fill="#FAF8F5" />
-          <!-- Inner right cheek (cream) -->
           <path d="M50 36L38 36L32 52L50 36Z" fill="#FAF8F5" />
-          <!-- Subtle ear highlights -->
           <path d="M16 19L22 24H17L16 19Z" fill="#FAF8F5" opacity="0.85" />
           <path d="M48 19L42 24H47L48 19Z" fill="#FAF8F5" opacity="0.85" />
-          <!-- Nose -->
           <path d="M29 48L35 48L32 52L29 48Z" fill="#1E293B" />
-          <!-- Eyes -->
           <circle cx="23.5" cy="32.5" r="2.2" fill="#1E293B" />
           <circle cx="40.5" cy="32.5" r="2.2" fill="#1E293B" />
         </svg>
@@ -100,10 +86,15 @@
 
       <div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slateInk">
-          Curated Referral Hub
+          DealGamer's Referral Hub
         </h1>
         <p class="text-slate-600 text-sm sm:text-base mt-1 leading-relaxed">
-          Hand-picked signup bonuses with clear step-by-step instructions, fee-waiver tips, and key notes.
+          Hand-picked signup bonuses with clear step-by-step instructions and key notes.
+        </p>
+        <p class="text-xs text-slate-500 mt-1.5">
+          <a href="mailto:dealgamer@protonmail.com" class="font-medium text-fox hover:text-fox-dark underline decoration-fox/40">dealgamer@protonmail.com</a>
+          <span class="mx-1.5">&middot;</span>
+          Contact as needed for questions, dead links, or DP notes.
         </p>
       </div>
     </div>
@@ -115,6 +106,18 @@
       </svg>
       <p>
         <strong class="font-semibold text-slateInk">Disclosure:</strong> Some links below are referral links—I may earn a bonus if you sign up at no extra cost to you. Always verify current terms before applying.
+      </p>
+    </div>
+
+    <!-- Doctor of Credit Resource Callout -->
+    <div class="mt-3 px-4 py-2.5 bg-fox-light/60 border border-fox-border/80 rounded-xl text-xs sm:text-sm text-slate-700 flex items-center gap-2.5 shadow-sm">
+      <svg class="w-4 h-4 text-fox shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg>
+      <p>
+        Resource tip:
+        <a href="https://www.doctorofcredit.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-fox-dark underline decoration-fox/40 hover:decoration-fox">Doctor of Credit</a>
+        is an amazing resource for all things bank bonuses, credit card offers, and data points—always double-check current rules and requirements.
       </p>
     </div>
   </header>
@@ -135,8 +138,8 @@
         />
       </div>
 
-      <!-- Primary Category Filter Pills -->
-      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Offer Categories">
+      <!-- Primary Category Filter Pills (Wraps cleanly onto multiple rows) -->
+      <div id="category-pills" class="flex flex-wrap items-center gap-2 pb-1" role="tablist" aria-label="Offer Categories">
         <!-- Populated dynamically by JS -->
       </div>
 
@@ -164,25 +167,14 @@
 
   <!-- Footer -->
   <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-auto">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div class="space-y-1">
-        <p class="font-medium text-slateInk">
-          Free &amp; independent referral hub — no third-party link aggregator required.
-        </p>
-        <p>
-          Easy to host for free on <span class="font-medium text-slate-700">GitHub Pages</span>, <span class="font-medium text-slate-700">Netlify</span>, or <span class="font-medium text-slate-700">Cloudflare Pages</span>.
-        </p>
-      </div>
-      <p class="text-slate-400 shrink-0">
-        Terms, bonuses &amp; availability can change anytime.
-      </p>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+      Terms, bonuses &amp; availability can change anytime.
     </div>
   </footer>
 
   <script>
     /* =========================================================================
        1. CATEGORIES LIST
-       All categories shown in the filter bar (even if currently empty).
     ========================================================================= */
     const CATEGORIES = [
       "All",
@@ -197,59 +189,114 @@
 
     /* =========================================================================
        2. REFERRAL_DATA — EDIT YOUR OFFERS HERE!
-       -------------------------------------------------------------------------
-       To ADD a new offer, copy-paste the example block below inside the array:
-
-       {
-         id: "unique-short-id",
-         category: "Bank Offers",         // Must match one of CATEGORIES above
-         subcategory: null,               // Optional, e.g. "ReferLive Offers"
-         title: "Example Bank $100 Bonus",
-         bonusBadge: "$100 Bonus",
-         link: "https://example.com/ref",
-         code: "YOURCODE",                // Or null if no code is needed
-         tags: ["Nationwide", "Easy"],
-         summary: "Short one-line description shown on the collapsed card.",
-         instructions: [
-           "<strong>Step 1:</strong> Sign up using the link above.",
-           "<strong>Step 2:</strong> Complete the qualifying requirement."
-         ]
-       },
-
-       To DELETE an offer, simply remove its { ... } block and save the file.
     ========================================================================= */
     const REFERRAL_DATA = [
       {
         id: "sharonview-fcu",
         category: "Bank Offers",
         subcategory: null,
-        title: "Sharonview Federal Credit Union — Up to $200 Bonus",
-        bonusBadge: "Up to $200",
+        featured: true,
+        title: "Sharonview Federal Credit Union — Up to $200 Checking Bonus",
+        bonusBadge: "Up to $200 Checking",
         link: "https://www.sharonview.org/refer",
         code: "HE-0138183",
-        tags: ["Nationwide", "No Chex Pull", "Fee Waiver Tip"],
-        summary: "Earn $100 just for opening and funding an account, plus another $100 with qualifying direct deposit & debit card spend.",
+        tags: ["Nationwide", "No Chex Pull", "$250 CC Funding", "Fee Waiver Tip"],
+        summary: "Earn $100 just for opening and funding a checking & membership account, plus another $100 with qualifying direct deposit & debit card spend.",
         instructions: [
-          "<strong>Availability &amp; Pull:</strong> Available nationwide. <strong>No ChexSystems pull.</strong>",
-          "<strong>How to Waive the $15 Fee:</strong> When prompted for payment, enter promo code <code class=\"px-1.5 py-0.5 bg-fox-light text-fox-dark rounded font-semibold\">SFCU</code> at the top of the page and click <strong>Apply</strong> to remove the $15 association fee, then hit <strong>Submit my application</strong>.",
-          "<strong>First $100 Bonus:</strong> Enter referral code <code class=\"px-1.5 py-0.5 bg-fox-light text-fox-dark rounded font-semibold\">HE-0138183</code> during signup. Open and fund both a membership share and checking account within <strong>7 days</strong> of account opening.",
-          "<strong>Additional $100 Bonus (Both Parties Earn):</strong> Complete <em>both</em> of the following within <strong>60 days</strong> of opening:<ul class=\"list-disc pl-5 mt-1.5 space-y-1 text-slate-600\"><li>Receive at least <strong>$1,000</strong> in aggregate direct deposits.</li><li>Make at least <strong>15 posted</strong> debit card point-of-sale or online purchases.</li></ul>"
+          "<strong>Availability &amp; Pull:</strong> Available nationwide. <strong>No ChexSystems pull.</strong> Supports up to <strong>$250 in credit card funding</strong> at opening.",
+          "<strong>How to Waive the $15 Fee:</strong> When prompted for payment, enter promo code <code class='px-1.5 py-0.5 bg-fox-light text-fox-dark rounded font-semibold'>SFCU</code> at the top of the page and click <strong>Apply</strong> to remove the $15 association fee, then hit <strong>Submit my application</strong>.",
+          "<strong>First $100 Bonus:</strong> Enter referral code <code class='px-1.5 py-0.5 bg-fox-light text-fox-dark rounded font-semibold'>HE-0138183</code> during signup. Open and fund both a membership share and checking account within <strong>7 days</strong> of account opening.",
+          "<strong>Additional $100 Bonus (Both Parties Earn):</strong> Complete <em>both</em> of the following within <strong>60 days</strong> of opening:<ul class='list-disc pl-5 mt-1.5 space-y-1 text-slate-600'><li>Receive at least <strong>$1,000</strong> in aggregate direct deposits.</li><li>Make at least <strong>15 posted</strong> debit card point-of-sale or online purchases.</li></ul>"
         ]
       },
       {
         id: "old-national-referlive",
         category: "Bank Offers",
         subcategory: "ReferLive Offers",
-        title: "Old National Bank — ReferLive $100 Bonus",
-        bonusBadge: "$100 Stackable",
+        title: "Old National Bank — $600 + $100 ReferLive Checking Bonus",
+        bonusBadge: "Up to $700 Total",
         link: "https://io.referlive.com/HhAWz4",
         code: null,
-        tags: ["Stackable", "Chex Sensitive"],
-        summary: "Stackable with Old National Bank's main checking offer for extra bonus cash.",
+        tags: ["Checking Bonus", "Stackable", "Chex Sensitive"],
+        summary: "Stack the $100 ReferLive referral bonus with Old National Bank's main $600 checking bonus for up to $700 total.",
         instructions: [
-          "<strong>Stacking Tip:</strong> This ReferLive bonus can be stacked with Old National Bank's standard checking offer: <a href=\"https://www.oldnational.com/personal/checking/checking-offer/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-fox font-semibold underline decoration-fox/40 hover:decoration-fox\">View Checking Offer ↗</a>",
-          "<strong>ReferLive Requirements (within 60 days of opening):</strong><ul class=\"list-disc pl-5 mt-1.5 space-y-1 text-slate-600\"><li>Open a new eligible Old National Bank checking account.</li><li>Complete <strong>10 debit card purchases</strong> (ATM withdrawals excluded).</li><li>Receive <strong>1 or more direct deposits</strong> totaling at least <strong>$500</strong>.</li></ul>",
+          "<strong>Stacking Tip:</strong> This $100 ReferLive bonus can be stacked with Old National Bank's standard $600 checking offer: <a href='https://www.oldnational.com/personal/checking/checking-offer/' target='_blank' rel='noopener noreferrer' class='text-fox font-semibold underline decoration-fox/40 hover:decoration-fox'>View Checking Offer ↗</a>",
+          "<strong>ReferLive Requirements (within 60 days of opening):</strong><ul class='list-disc pl-5 mt-1.5 space-y-1 text-slate-600'><li>Open a new eligible Old National Bank checking account.</li><li>Complete <strong>10 debit card purchases</strong> (ATM withdrawals excluded).</li><li>Receive <strong>1 or more direct deposits</strong> totaling at least <strong>$500</strong>.</li></ul>",
           "<strong>ChexSystems Note:</strong> Old National Bank is very ChexSystems sensitive. Opening in-branch with Chex frozen sometimes works as a workaround."
+        ]
+      },
+      {
+        id: "psecu-300",
+        category: "Bank Offers",
+        subcategory: null,
+        featured: true,
+        title: "PSECU — $300 Checking Bonus",
+        bonusBadge: "$300 Checking",
+        link: "https://refer.psecu.com/Levi17",
+        customLogoSvg: "<div class='w-7 h-7 rounded-md bg-[#122D32] text-white font-extrabold text-[8px] tracking-tight flex items-center justify-center shrink-0 border border-slate-300'>PSECU</div>",
+        code: "REFER300",
+        tags: ["Checking Bonus", "Pulls Chex (Mild)", "2x $500 DD"],
+        summary: "Open a PSECU savings and checking account with code REFER300 and receive two qualifying payroll direct deposits of $500+ each.",
+        instructions: [
+          "<strong>ChexSystems Note:</strong> Pulls ChexSystems, though they are generally not too sensitive.",
+          "<strong>How to Apply:</strong> The link takes you to a page where you enter your email first. Be sure to use promo code <code class='px-1.5 py-0.5 bg-fox-light text-fox-dark rounded font-semibold'>REFER300</code> when opening your PSECU savings and checking account.",
+          "<strong>Requirements:</strong> Receive <strong>2 qualifying payroll direct deposits</strong> of at least <strong>$500 each</strong> within <strong>100 days</strong> of establishing membership.",
+          "<strong>Payout Timing:</strong> Bonus cash is deposited into your Regular savings share within <strong>145 days</strong> of establishing membership."
+        ]
+      },
+      {
+        id: "onpath-referlive",
+        category: "Bank Offers",
+        subcategory: "ReferLive Offers",
+        title: "Onpath Federal Credit Union — $150 Checking Bonus + 6% APY",
+        bonusBadge: "$150 + 6% APY",
+        link: "https://io.referlive.com/CTbsBC",
+        domain: "beonpath.org",
+        code: null,
+        tags: ["Checking Bonus", "6% APY up to $10k", "$2,500 CC Funding"],
+        summary: "Earn a $150 checking bonus plus 6% APY on balances up to $10,000, with up to $2,500 in credit card funding. Existing customers can qualify.",
+        instructions: [
+          "<strong>Bonus Requirements:</strong><ul class='list-disc pl-5 mt-1.5 space-y-1 text-slate-600'><li>Make <strong>15 or more debit card transactions</strong> (ATM excluded) of at least <strong>$10 each</strong>.</li><li>Receive <strong>1 or more direct deposits</strong> totaling at least <strong>$250</strong>.</li></ul>",
+          "<strong>Chex &amp; CC Funding:</strong> Pulls ChexSystems. Allows up to <strong>$2,500 in credit card funding</strong> at opening.",
+          "<strong>Second Account Tip:</strong> You can later open a second checking account (potentially with Chex frozen) to earn another <strong>$150 bonus</strong> and unlock another <strong>$10,000 at 6% APY</strong> if you meet requirements on that account too.",
+          "<strong>6% APY Monthly Requirements:</strong> Log in to online/mobile banking, enroll in e-statements, and have at least 15 debit card purchases post and settle (Cash App reloads and similar typically count)."
+        ]
+      },
+      {
+        id: "sofi-checking-stackable",
+        category: "Bank Offers",
+        subcategory: null,
+        featured: true,
+        title: "SoFi Checking & Savings — Up to $850+ Stackable Bonus",
+        bonusBadge: "Up to $850+ Stack",
+        link: "https://www.sofi.com/invite/money?gcp=ffb77b5d-bf10-45ef-874a-47d86824b6b0&isAliasGcp=false&siid=0da29adc-d37e-418b-a268-220264ad412c",
+        domain: "sofi.com",
+        code: null,
+        tags: ["Checking & Savings", "Stackable", "Best Offer"],
+        summary: "Stack an extra $125 referral bonus on top of SoFi's $400 welcome bonus and a shopping portal offer (currently $325 on Swagbucks = $850+ total).",
+        instructions: [
+          "<strong>How the Stack Works:</strong> Earn an extra <strong>$125 referral bonus</strong> on top of SoFi's <strong>$400 welcome bonus</strong> plus a shopping portal payout (currently <strong>$325 on Swagbucks</strong>, totaling up to <strong>$850+</strong> before any extra deposit tiers). Once your account is open, you can also grab a portal offer for <strong>SoFi Plus</strong> ($10 cost, netting roughly $15+).",
+          "<strong>Step-by-Step Stacking Method:</strong> Open the SoFi referral link first and accept cookies if prompted. Then, in the <em>same browser window</em> but a <em>new tab</em>, click through your chosen shopping portal (Swagbucks, Rakuten, etc.) and finish your application there.",
+          "<strong>Important Requirements:</strong> Make sure you satisfy the individual rules for each offer separately, since the referral, SoFi welcome bonus, and portal offer can each have different direct deposit or funding requirements.",
+          "<strong>Separate Product Offers:</strong> SoFi Banking, SoFi Invest, and SoFi Crypto promotions are all treated separately—you can complete each one at different times using the same SoFi login.",
+          "<strong>Optional Tiered Deposit Bonus:</strong> SoFi also offers a tiered bonus for depositing and holding funds (such as <strong>$325 for holding $25k</strong>)—you can park the funds in the SoFi Savings account to earn their higher APY at the same time."
+        ]
+      },
+      {
+        id: "spruce-50-checking",
+        category: "Bank Offers",
+        subcategory: null,
+        title: "Spruce — $50 Checking Bonus",
+        bonusBadge: "$50 Checking",
+        link: "https://k10iq.app.link/invite/YmaCVupo7PcDAiitS3YAPSsY",
+        domain: "sprucemoney.com",
+        code: null,
+        tags: ["Checking Bonus", "$200 DD", "Fast Payout"],
+        summary: "Activate your Spruce debit card and receive $200 in direct deposits within 45 days to earn a $50 bonus.",
+        instructions: [
+          "<strong>Requirements (within 45 days of signup):</strong><ul class='list-disc pl-5 mt-1.5 space-y-1 text-slate-600'><li>Open a new Spruce account using the referral link and <strong>activate your Spruce debit card</strong>.</li><li>Receive at least <strong>$200 in qualifying direct deposits</strong>.</li></ul>",
+          "<strong>Payout Timing:</strong> The $50 bonus typically posts within <strong>7 days</strong> of completing requirements.",
+          "<strong>Historical Note:</strong> Spruce occasionally bumps this referral offer up to <strong>$100</strong>."
         ]
       },
       {
@@ -269,6 +316,39 @@
         ]
       },
       {
+        id: "discover-it-300",
+        category: "Credit Card Offers",
+        subcategory: null,
+        title: "Discover it® Cash Back — $300 Bonus + First-Year Cashback Match",
+        bonusBadge: "$300 + Match",
+        link: "https://i.capitalone.com/JTdKq7s9V",
+        domain: "discover.com",
+        code: null,
+        tags: ["New-to-Credit Friendly", "Pre-Approval", "10% Year-1 Categories"],
+        summary: "Beginner-friendly card with a reliable pre-approval tool, $300 total bonus, and Discover's automatic first-year Cashback Match.",
+        instructions: [
+          "<strong>Bonus Breakdown:</strong> Earn a <strong>$200 bonus</strong> after spending $500 in the first 3 months, plus a <strong>$100 referral bonus</strong> after making a payment greater than $0 within 8 weeks of approval.",
+          "<strong>First-Year Cashback Match:</strong> Discover automatically doubles all cash back earned during your first 12 months with no cap—turning the 1% base rate into <strong>2%</strong> and the quarterly 5% rotating categories (up to $1,500/quarter after activation) into an effective <strong>10% cash back</strong>. Statement credits and the $300 signup/referral bonuses themselves are not doubled.",
+          "<strong>Approval Tip:</strong> Discover (and Capital One) are known for being friendly to applicants who are new to credit and offer a reliable pre-approval check."
+        ]
+      },
+      {
+        id: "amex-cards-referral",
+        category: "Credit Card Offers",
+        subcategory: null,
+        title: "American Express — All Cards Referral (Up to 200k Points)",
+        bonusBadge: "Up to 200k Pts",
+        link: "https://americanexpress.com/en-us/referral/all-cards?ref=LEVIHwY34&XLINK=MYCP",
+        domain: "americanexpress.com",
+        code: null,
+        tags: ["Credit Cards", "MR Points", "Up to 200k Bonus"],
+        summary: "Browse eligible American Express personal and business cards with standard welcome bonuses up to 200,000 points.",
+        instructions: [
+          "<strong>Offer Details:</strong> Use the referral link to browse available American Express cards and view the current welcome bonus for each card (up to <strong>200,000 points</strong> on select offers).",
+          "<strong>Tip:</strong> Amex offers can vary by browser, incognito mode, and targeted eligibility—always double-check the exact bonus shown on the application page before submitting."
+        ]
+      },
+      {
         id: "public-com-100",
         category: "Investing Offers",
         subcategory: null,
@@ -284,6 +364,196 @@
           "<strong>Step 3:</strong> Manually claim your <strong>$100 stock bonus</strong> inside the <strong>Rewards</strong> section of the app.",
           "<strong>Withdrawal Terms:</strong> You can withdraw your initial $1,000 deposit as soon as it settles, but the cash value of the $100 bonus cannot be withdrawn for <strong>1 year</strong>."
         ]
+      },
+      {
+        id: "robinhood-stock",
+        category: "Investing Offers",
+        subcategory: null,
+        title: "Robinhood — $5 to $200 Free Stock Reward",
+        bonusBadge: "$5–$200 Stock",
+        link: "https://join.robinhood.com/levih-a5e462b3",
+        domain: "robinhood.com",
+        code: null,
+        tags: ["Any Deposit", "Link Bank", "Easy"],
+        summary: "Link your bank and deposit any amount to get a free stock reward guaranteed to be at least $5 (up to $200).",
+        instructions: [
+          "<strong>Requirements:</strong> Sign up through the referral link, get approved, link your bank account, and deposit <strong>any amount</strong>.",
+          "<strong>Reward Odds:</strong> You're guaranteed at least <strong>$5</strong> once you link your bank, with <strong>1 in 100</strong> getting <strong>$20</strong> and <strong>1 in 1,000</strong> getting <strong>$200</strong>.",
+          "<strong>Official Terms:</strong> <a href='https://robinhood.com/us/en/support/articles/open-account-pick-your-stock/' target='_blank' rel='noopener noreferrer' class='text-fox font-semibold underline decoration-fox/40 hover:decoration-fox'>View Robinhood Stock Reward Terms ↗</a>"
+        ]
+      },
+      {
+        id: "webull-20-stocks",
+        category: "Investing Offers",
+        subcategory: null,
+        title: "Webull — 20 Free Fractional Stocks ($60+ Minimum)",
+        bonusBadge: "$60+ in Stocks",
+        link: "https://www.webull.com/ko-yield/1789630466340-7dc39b/df324c",
+        domain: "webull.com",
+        code: null,
+        tags: ["$100+ Deposit", "20 Fractional Shares"],
+        summary: "Make an initial deposit of $100 or more to receive 20 free fractional stocks valued at least $3 each ($60 minimum).",
+        instructions: [
+          "<strong>Requirements:</strong> Open a new Webull brokerage account via the referral link and make an <strong>initial deposit of $100 or more</strong>.",
+          "<strong>Bonus Value:</strong> Receive <strong>20 free fractional stocks</strong>, each valued at least <strong>$3</strong> (guaranteed <strong>$60 minimum</strong> total).",
+          "<strong>Official Terms:</strong> <a href='https://www.webull.com/ko-yield/1789630466340-7dc39b/df324c' target='_blank' rel='noopener noreferrer' class='text-fox font-semibold underline decoration-fox/40 hover:decoration-fox'>View Webull Promotion Terms ↗</a>"
+        ]
+      },
+      {
+        id: "moomoo-brokerage",
+        category: "Investing Offers",
+        subcategory: null,
+        title: "moomoo — $30 to $1,000 Bonus + 8.1% APY & $100 Coupons",
+        bonusBadge: "Up to $1,000 + 8.1%",
+        link: "https://j.moomoo.com/02dfjJ",
+        domain: "moomoo.com",
+        code: null,
+        tags: ["8.1% APY (60 Days)", "Deposit Tiers", "$100 Coupons"],
+        summary: "Earn $30 with a $500 deposit (up to $1,000 for $100k), plus 8.1% APY for 60 days on uninvested cash and $100 in trading coupons.",
+        instructions: [
+          "<strong>Deposit Bonus &amp; Trading Coupons:</strong> Starts at <strong>$30 for a $500 deposit</strong> (scaling up to <strong>$1,000 for $100k</strong>), plus <strong>$100 in trading coupons</strong>. Be sure to maintain your qualifying deposit balance until the bonus unlocks and vests.",
+          "<strong>8.1% APY Cash Sweep Offer:</strong> New customers get a <strong>3.85% APY base rate</strong> plus a <strong>4.25% APY Booster Coupon</strong> (combined <strong>8.1% APY</strong>) on uninvested cash enrolled in the Cash Sweep program for <strong>2 months (60 days)</strong> after manual activation. (Coupon must be activated within 12 months.)",
+          "<strong>Eligibility &amp; After Promo Note:</strong> US residents (18+ with valid SSN) who have not previously registered on the moomoo app. After the 60-day booster period ends, the base rate drops to <strong>0.03% APY</strong> unless subscribed to moomoo engine membership. Account must remain open/active to receive awards.",
+          "<strong>Official Terms:</strong> <a href='https://www.moomoo.com/us/support/topic4_586' target='_blank' rel='noopener noreferrer' class='text-fox font-semibold underline decoration-fox/40 hover:decoration-fox'>View moomoo Referral Terms ↗</a>"
+        ]
+      },
+      {
+        id: "rakuten-50",
+        category: "Shopping Portal Offers",
+        subcategory: null,
+        title: "Rakuten — $50 Referral Bonus",
+        bonusBadge: "$50 Bonus",
+        link: "https://www.rakuten.com/r/ISLAND4394",
+        code: null,
+        tags: ["Quarterly Payout", "MR & Bilt Points", "Stackable Card SUBs"],
+        summary: "Spend $50 within 90 days to earn $50. Also offers stackable cashback bonuses when signing up for credit cards from Chase, Citi, and Bank of America.",
+        instructions: [
+          "<strong>Requirement:</strong> Join via the referral link and make <strong>$50 or more</strong> in qualifying purchases within <strong>90 days</strong>.",
+          "<strong>Credit Card Stacking Advantage:</strong> Rakuten frequently offers <strong>stackable cashback bonuses for signing up for credit cards</strong> from issuers like Chase, Citi, and Bank of America—earning you extra cash back <em>on top of</em> the card's normal welcome bonus. These offers can also satisfy your $50 Rakuten referral requirement.",
+          "<strong>Payout Options:</strong> Pays out <strong>quarterly</strong> via cash back, <strong>Amex Membership Rewards (MR)</strong> points, or <strong>Bilt points</strong>.",
+          "<strong>Tracking Tip:</strong> For the most reliable tracking, use the <strong>built-in browser inside the Rakuten app</strong>. If shopping on desktop, disable ad blockers and other cashback extensions first.",
+          "<strong>Why I Like It:</strong> Very reliable portal with solid rates and great customer support if a purchase ever fails to track."
+        ]
+      },
+      {
+        id: "capital-one-shopping-80",
+        category: "Shopping Portal Offers",
+        subcategory: null,
+        title: "Capital One Shopping — $80 Bonus + Huge Targeted Offers",
+        bonusBadge: "$80 + Targeted",
+        link: "https://capitaloneshopping.com/r/96586f89-23d5-45b5-9b0c-b94372102958",
+        code: null,
+        tags: ["Extension Required", "Gift Card Payouts", "Targeted Offers"],
+        summary: "Install the extension, spend $10 within 30 days for $80 back, and unlock huge targeted email offers.",
+        instructions: [
+          "<strong>Bonus Requirements:</strong> Install the desktop or mobile browser extension with full permissions within <strong>7 days</strong> of creating your account (on a device that has never had it installed before). Make at least <strong>$10 in qualifying purchases within 30 days</strong> of installing. Keep the extension installed with full permissions until the bonus posts (within 30 days after completing requirements).",
+          "<strong>Huge Targeted Offers:</strong> Capital One Shopping regularly emails crazy profitable targeted bonuses—examples include <strong>25% back at Walmart</strong>, <strong>$50 off $100 at Best Buy</strong>, or <strong>$400+ for signing up for T-Mobile Home Internet</strong>.",
+          "<strong>How to Trigger Offers:</strong> Adding items to your cart, proceeding to checkout, and then closing the tab often triggers higher targeted offers via email a day or two later.",
+          "<strong>Important Payout Note:</strong> Rewards are redeemed for a <strong>rotating selection of gift cards</strong> rather than direct cash."
+        ]
+      },
+      {
+        id: "shopback-15",
+        category: "Shopping Portal Offers",
+        subcategory: null,
+        title: "ShopBack — $15 Bonus (After $10 Spend)",
+        bonusBadge: "$15 Bonus",
+        link: "https://app.shopback.com/7KpmWGUh78b",
+        domain: "shopback.com",
+        code: null,
+        tags: ["100%+ Money Makers", "SUB Spend Helper", "Boosted Promos"],
+        summary: "Spend $10 to earn a $15 bonus (occasionally boosted higher). Known for 100%+ cashback money-maker offers that help hit credit card SUBs.",
+        instructions: [
+          "<strong>Requirement:</strong> Sign up using the referral link and make <strong>$10+ in qualifying purchases</strong> to earn the <strong>$15 bonus</strong>.",
+          "<strong>Boosted Offers:</strong> The referral bonus occasionally gets boosted higher, so keep an eye out if you aren't in a rush.",
+          "<strong>Money-Maker Strategy:</strong> ShopBack periodically features <strong>100%+ cashback offers</strong> that act as net money makers and double as an easy way to meet spending requirements on credit card welcome bonuses (SUBs).",
+          "<strong>Tracking Tip:</strong> Disable ad blockers and other cashback extensions before clicking through to give yourself the best chance of tracking cleanly."
+        ]
+      },
+      {
+        id: "cashinstyle-portal",
+        category: "Shopping Portal Offers",
+        subcategory: null,
+        title: "CashInStyle — High-Value Portal Offers",
+        bonusBadge: "Portal Offers",
+        link: "https://cashinstyle.com/?ref=LGH",
+        domain: "cashinstyle.com",
+        code: null,
+        tags: ["Chime", "High-Value Offers", "GPT Site"],
+        summary: "A solid GPT/rewards portal for accessing high-value banking and app offers, including Chime.",
+        instructions: [
+          "<strong>Why Use It:</strong> Great secondary portal to check for elevated banking and fintech payouts—especially high-value offers like <strong>Chime</strong>.",
+          "<strong>Tracking Tip:</strong> Disable ad blockers and other cashback extensions before clicking through to make sure your offers track cleanly."
+        ]
+      },
+      {
+        id: "swagbucks-portal",
+        category: "Shopping Portal Offers",
+        subcategory: null,
+        title: "Swagbucks — $10 Bonus + High-Value Bank Offers",
+        bonusBadge: "$10 Bonus",
+        link: "https://www.swagbucks.com/profile/r_ShmnQmlDtYo7It8t?rp=1",
+        domain: "swagbucks.com",
+        code: null,
+        tags: ["SoFi ($325)", "Chime", "$25 Spend in 30 Days"],
+        summary: "Spend $25 within 30 days through Swagbucks Shop to earn a $10 bonus. A go-to portal for high-value bank offers like SoFi and Chime.",
+        instructions: [
+          "<strong>Requirement:</strong> Sign up via the referral link and spend at least <strong>$25 within 30 days</strong> through Swagbucks Shop to earn your <strong>$10 bonus</strong>.",
+          "<strong>High-Value Offers:</strong> Regularly features some of the highest payouts on banking offers—including <strong>SoFi</strong> (currently $325) and <strong>Chime</strong>.",
+          "<strong>Tracking Tip:</strong> Before clicking through an offer, pause any ad blockers and disable other browser extensions to give yourself the best chance of tracking cleanly."
+        ]
+      },
+      {
+        id: "gemini-50-crypto",
+        category: "Crypto Offers",
+        subcategory: null,
+        title: "Gemini — $50 Crypto Bonus",
+        bonusBadge: "$50 Bonus",
+        link: "https://exchange.gemini.com/register?referral=xngl9x8tx&type=referral",
+        domain: "gemini.com",
+        code: "xngl9x8tx",
+        tags: ["Trade $100 in 30 Days", "Crypto"],
+        summary: "Sign up and trade $100 in crypto within your first 30 days to earn a $50 bonus.",
+        instructions: [
+          "<strong>Requirements:</strong> Register via the referral link and <strong>trade at least $100 in crypto within your first 30 days</strong>.",
+          "<strong>Stablecoin Note:</strong> It is unclear whether stablecoin trades qualify—consider trading a non-stablecoin crypto pair to be safe.",
+          "<strong>Historical Note:</strong> Gemini has occasionally offered a higher <strong>$75 bonus for $100 traded</strong> referral promo in the past."
+        ]
+      },
+      {
+        id: "sofi-50-crypto",
+        category: "Crypto Offers",
+        subcategory: null,
+        title: "SoFi Crypto — $50 in SOFID Bonus",
+        bonusBadge: "$50 in SOFID",
+        link: "https://www.sofi.com/invite/crypto?gcp=aa1e4f5a-2cd6-4f16-82bc-dbd0a4ef3053&isAliasGcp=false&siid=abf7c44d-c529-4266-8823-71540f32349d",
+        domain: "sofi.com",
+        code: null,
+        tags: ["Single $500 Purchase", "Check Rakuten First", "Crypto"],
+        summary: "Make a single qualifying crypto purchase of $500+ within 30 days to receive $50 in SOFID.",
+        instructions: [
+          "<strong>Requirements:</strong> Sign up using the referral link and make a <strong>single qualifying crypto purchase of at least $500 within 30 days</strong> to receive <strong>$50 in SOFID</strong>.",
+          "<strong>Separate Product Offers:</strong> SoFi Crypto, SoFi Banking, and SoFi Invest promotions are all separate—you can complete each one at different times using the same SoFi login.",
+          "<strong>Check Rakuten First!</strong> Rakuten semi-regularly runs much higher SoFi Crypto offers—for example, <strong>purchase $30 and get $160</strong>, or past promos like <strong>transfer $1,000+ in eligible crypto assets &amp; earn $300 in SOFID (1-year hold)</strong>.",
+          "<strong>Official Terms:</strong> <a href='https://www.sofi.com/invite/crypto?gcp=aa1e4f5a-2cd6-4f16-82bc-dbd0a4ef3053&isAliasGcp=false&siid=f46c3f5a-3464-42c8-ad5c-94fc8b344c47' target='_blank' rel='noopener noreferrer' class='text-fox font-semibold underline decoration-fox/40 hover:decoration-fox'>View SoFi Crypto Referral Terms ↗</a>"
+        ]
+      },
+      {
+        id: "finder-rewards",
+        category: "Misc Offers",
+        subcategory: null,
+        title: "Finder Rewards — Unique Bonus Portal",
+        bonusBadge: "Portal Offers",
+        link: "https://www.finder.com/finder-rewards?rewards_ref=MWRhZDBlYWMtMDk4Ni00MDQyLTkyYzAtZjEyMGY5ZmMxYzlm",
+        domain: "finder.com",
+        code: null,
+        tags: ["Visa Gift Card", "Payout Delay Warning", "Unique Offers"],
+        summary: "A rewards portal with rotating unique offers across banking, investing, and crypto—though be aware of slow payouts.",
+        instructions: [
+          "<strong>What It Offers:</strong> A portal featuring unique, rotating partner offers—past examples have included checking offers like <strong>Consumers Credit Union</strong>, investing offers like <strong>eToro</strong>, and crypto offers like <strong>Coinbase</strong>.",
+          "<strong>Payout Warning:</strong> Users have reported <strong>major issues with Finder paying out on time</strong>. Document everything carefully and expect potential delays.",
+          "<strong>Payout Method:</strong> Rewards are paid out in the form of a <strong>Visa gift card</strong>."
+        ]
       }
     ];
 
@@ -291,7 +561,7 @@
        3. APP STATE & UI RENDERING
     ========================================================================= */
     let activeCategory = "All";
-    let activeSubcategory = "ALL"; // Only used when Bank Offers is selected
+    let activeSubcategory = "ALL";
     let searchQuery = "";
     let allExpanded = false;
     let toastTimer = null;
@@ -303,7 +573,6 @@
     const searchInputEl = document.getElementById("search-input");
     const expandAllBtn = document.getElementById("expand-all-btn");
 
-    // Helper: show friendly toast
     function showToast(msg) {
       const toast = document.getElementById("toast");
       const toastMsg = document.getElementById("toast-message");
@@ -317,7 +586,6 @@
       }, 2200);
     }
 
-    // Helper: safe clipboard copy (works inside iframes too)
     function copyCode(text) {
       const textarea = document.createElement("textarea");
       textarea.value = text;
@@ -335,7 +603,6 @@
       document.body.removeChild(textarea);
     }
 
-    // Helper: escape HTML for plain text fields
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -345,12 +612,16 @@
         .replace(/'/g, "&#039;");
     }
 
-    // Render Category Pills
     function renderCategoryPills() {
       categoryPillsEl.innerHTML = CATEGORIES.map(cat => {
-        const count = cat === "All"
-          ? REFERRAL_DATA.length
-          : REFERRAL_DATA.filter(o => o.category === cat).length;
+        let count = 0;
+        if (cat === "All") {
+          count = REFERRAL_DATA.length;
+        } else if (cat === "Best Offers") {
+          count = REFERRAL_DATA.filter(o => o.featured || o.category === "Best Offers").length;
+        } else {
+          count = REFERRAL_DATA.filter(o => o.category === cat).length;
+        }
 
         const isActive = activeCategory === cat;
         const activeClasses = isActive
@@ -370,7 +641,6 @@
         `;
       }).join("");
 
-      // Attach click handlers
       categoryPillsEl.querySelectorAll(".cat-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           activeCategory = btn.dataset.category;
@@ -382,7 +652,6 @@
       });
     }
 
-    // Render Bank Offers Sub-filters
     function renderSubfilters() {
       if (activeCategory === "Bank Offers") {
         bankSubfiltersEl.classList.remove("hidden");
@@ -412,11 +681,14 @@
       }
     }
 
-    // Filter Offers based on category, subcategory, and search
     function getFilteredOffers() {
       const q = searchQuery.trim().toLowerCase();
       return REFERRAL_DATA.filter(offer => {
-        if (activeCategory !== "All" && offer.category !== activeCategory) return false;
+        if (activeCategory === "Best Offers") {
+          if (!offer.featured && offer.category !== "Best Offers") return false;
+        } else if (activeCategory !== "All" && offer.category !== activeCategory) {
+          return false;
+        }
         if (activeCategory === "Bank Offers" && activeSubcategory !== "ALL" && offer.subcategory !== activeSubcategory) {
           return false;
         }
@@ -437,7 +709,14 @@
       });
     }
 
-    // Render Offers List
+    function getDomain(url) {
+      try {
+        return new URL(url).hostname;
+      } catch (e) {
+        return "";
+      }
+    }
+
     function renderOffers() {
       const filtered = getFilteredOffers();
       resultsCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "offer" : "offers"}`;
@@ -483,6 +762,13 @@
           ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">${escapeHtml(offer.subcategory)}</span>`
           : "";
 
+        const domain = offer.domain || getDomain(offer.link);
+        const logoHtml = offer.customLogoSvg
+          ? offer.customLogoSvg
+          : (domain
+              ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64" alt="" class="w-7 h-7 rounded-md object-contain bg-white border border-slate-200/80 p-0.5 shrink-0" onerror="this.style.display='none'" />`
+              : "");
+
         const tagPills = (offer.tags || []).map(tag => `
           <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">${escapeHtml(tag)}</span>
         `).join("");
@@ -508,7 +794,6 @@
 
         return `
           <article class="accordion-item ${allExpanded ? "open" : ""} bg-white border border-slate-200/90 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-            <!-- Collapsed Card Header -->
             <div class="p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <div class="flex flex-wrap items-center gap-2">
@@ -520,20 +805,21 @@
                 </span>
               </div>
 
-              <h2 class="text-lg sm:text-xl font-bold text-slateInk leading-snug">
-                ${escapeHtml(offer.title)}
-              </h2>
+              <div class="flex items-center gap-2.5">
+                ${logoHtml}
+                <h2 class="text-lg sm:text-xl font-bold text-slateInk leading-snug">
+                  ${escapeHtml(offer.title)}
+                </h2>
+              </div>
 
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
                 ${escapeHtml(offer.summary)}
               </p>
 
-              <!-- Quick Tags -->
               <div class="flex flex-wrap items-center gap-1.5 mt-3">
                 ${tagPills}
               </div>
 
-              <!-- Actions Row -->
               <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
                   <a
@@ -561,7 +847,6 @@
               </div>
             </div>
 
-            <!-- Expandable Details Section -->
             <div class="accordion-content bg-slate-50/70 border-t border-slate-100">
               <div class="accordion-inner">
                 <div class="p-5 sm:p-6">
@@ -581,12 +866,10 @@
         `;
       }).join("");
 
-      // Attach Copy Code handlers
       offersContainerEl.querySelectorAll(".copy-btn").forEach(btn => {
         btn.addEventListener("click", () => copyCode(btn.dataset.copy));
       });
 
-      // Attach Accordion toggle handlers
       offersContainerEl.querySelectorAll(".toggle-details-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const item = btn.closest(".accordion-item");
@@ -596,13 +879,11 @@
       });
     }
 
-    // Search Input Listener
     searchInputEl.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       renderOffers();
     });
 
-    // Expand/Collapse All Listener
     expandAllBtn.addEventListener("click", () => {
       allExpanded = !allExpanded;
       expandAllBtn.textContent = allExpanded ? "Collapse all details" : "Expand all details";
